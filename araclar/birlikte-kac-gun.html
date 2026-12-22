@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Birlikte kaç gün oldu? İlişki gün sayacı ve yıl dönümü · İkimiz</title>
+<meta name="description" content="Tarihinizi seçin: birlikte kaç gün, hafta, ay ve yıl oldu? 100., 365., 500. ve 1000. gün tarihlerini ve bir sonraki yıl dönümünüzü hemen öğrenin.">
+<meta name="theme-color" content="#F0506E">
+<link rel="canonical" href="https://ikimiz.love/araclar/birlikte-kac-gun.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="İkimiz"><meta property="og:locale" content="tr_TR">
+<meta property="og:title" content="Birlikte kaç gün oldu? İlişki gün sayacı ve yıl dönümü · İkimiz"><meta property="og:description" content="Tarihinizi seçin: birlikte kaç gün, hafta, ay ve yıl oldu? 100., 365., 500. ve 1000. gün tarihlerini ve bir sonraki yıl dönümünüzü hemen öğrenin."><meta property="og:url" content="https://ikimiz.love/araclar/birlikte-kac-gun.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css"></head>
+<body><header><div class="logo" aria-hidden="true">💞</div><div class="brand"><a href="../index.html">İkimiz</a></div><p>Çiftler için günlük soru, fotoğraf ve parmak öpücüğü</p>
+<nav><a href="../index.html">Ana sayfa</a><a href="./">Araçlar</a><a href="../gizlilik.html">Gizlilik</a><a href="../kosullar.html">Koşullar</a><a href="../hesap-silme.html">Hesap silme</a></nav></header>
+<main>
+<p class="crumbs"><a href="./">Araçlar</a> › Birlikte kaç gün oldu?</p>
+<h1>Birlikte kaç gün oldu?</h1>
+<p class="lead">Tanıştığınız ya da sevgili olduğunuz tarihi seçin; kaç gündür birlikte olduğunuzu, özel gün tarihlerinizi ve bir sonraki yıl dönümünüzü hesaplayalım.</p>
+<div class="stage"><div class="row"><div class="field"><label for="tarih">Başlangıç tarihiniz</label><input type="date" id="tarih" min="1950-01-01"></div><button class="btn" id="hesapla" type="button">Hesapla</button></div><div id="out" aria-live="polite"></div></div>
+<h2>Neden özel günleri kutlamalı?</h2>
+<p>100. gün, 365. gün ya da 1000. gün gibi sayılar, takvimdeki yıl dönümü kadar tanıdık olmasa da bir araya geldiğiniz yolculuğu hatırlamak için güzel bahanelerdir. Küçük bir not, ortak bir yemek ya da bir fotoğraf yeter.</p>
+<p>Tarih tarayıcınızın yerel saatine göre hesaplanır, hiçbir bilgi kaydedilmez.</p>
+<h2>Diğer ücretsiz araçlar</h2><ul><li><a href="partnerini-ne-kadar-taniyorsun.html">Partnerini ne kadar tanıyorsun?</a></li><li><a href="sevgi-dili-testi.html">Sevgi dili testi</a></li><li><a href="bu-mu-su-mu.html">Bu mu, şu mu?</a></li><li><a href="dogruluk-mu-cesaret-mi.html">Doğruluk mu cesaret mi?</a></li><li><a href="bulusma-fikri-uretici.html">Buluşma fikri üretici</a></li><li><a href="kim-daha-olasi.html">Kim daha olası?</a></li><li><a href="sevgiliye-sorulacak-sorular.html">Sevgiliye sorulacak 100 soru</a></li></ul>
+<div class="cta"><b>İkimiz: her gün bir soru, iki cevap.</b><br>Sevgilinizle ya da eşinizle her gün aynı soruyu cevaplayın; ikiniz de cevaplayınca cevaplar birlikte açılır. Çok yakında App Store ve Google Play’de. <a href="../index.html">İkimiz’i tanıyın</a></div>
+<p class="priv">Bu araç tamamen tarayıcınızda çalışır, cevaplarınız hiçbir yere gönderilmez.</p>
+</main><footer>© 2026 İkimiz · <a href="mailto:msk4gamers@gmail.com">msk4gamers@gmail.com</a></footer>
+<script>
+(function(){
+var inp=document.getElementById('tarih'),out=document.getElementById('out'),btn=document.getElementById('hesapla');
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function today(){var n=new Date();return new Date(n.getFullYear(),n.getMonth(),n.getDate())}
+function utc(d){return Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())}
+function days(a,b){return Math.round((utc(b)-utc(a))/86400000)}
+function fmt(d){return d.toLocaleDateString('tr-TR',{day:'numeric',month:'long',year:'numeric',weekday:'long'})}
+function parse(v){var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(v);if(!m)return null;var d=new Date(+m[1],+m[2]-1,+m[3]);if(d.getMonth()!==+m[2]-1)return null;return d}
+function addDays(d,n){return new Date(d.getFullYear(),d.getMonth(),d.getDate()+n)}
+function ymd(a,b){
+  var y=b.getFullYear()-a.getFullYear(),m=b.getMonth()-a.getMonth(),d=b.getDate()-a.getDate();
+  if(d<0){m--;d+=new Date(b.getFullYear(),b.getMonth(),0).getDate()}
+  if(m<0){y--;m+=12}
+  return[y,m,d];
+}
+function stat(n,l){var s=el('div','stat');s.appendChild(el('b',null,String(n)));s.appendChild(document.createTextNode(l));return s}
+function anniv(start,t){
+  var y=t.getFullYear();
+  function mk(yr){var d=new Date(yr,start.getMonth(),start.getDate());if(d.getMonth()!==start.getMonth())d=new Date(yr,2,1);return d}
+  var d=mk(y);if(d<t)d=mk(y+1);
+  return d;
+}
+function calc(){
+  while(out.firstChild)out.removeChild(out.firstChild);
+  var s=parse(inp.value);
+  if(!s){out.appendChild(el('p','no','Lütfen geçerli bir tarih seçin.'));return}
+  var t=today(),n=days(s,t);
+  if(n<0){
+    out.appendChild(el('h2',null,'Bu tarih henüz gelmedi'));
+    out.appendChild(el('p',null,'Seçtiğiniz tarihe '+(-n)+' gün var. O günü dört gözle bekleyin; geri sayım bitince buraya gelip güzel sayıları görün.'));
+    return;
+  }
+  out.appendChild(el('h2',null,'Birlikte '+n.toLocaleString('tr-TR')+'. gündesiniz'));
+  var g=el('div','stats');
+  g.appendChild(stat(n.toLocaleString('tr-TR'),' gün'));
+  g.appendChild(stat(Math.floor(n/7).toLocaleString('tr-TR'),' hafta'));
+  var r=ymd(s,t);
+  g.appendChild(stat(r[0]*12+r[1],' ay'));
+  g.appendChild(stat(r[0],' yıl'));
+  out.appendChild(g);
+  out.appendChild(el('p',null,'Ayrıntılı olarak: '+r[0]+' yıl, '+r[1]+' ay, '+r[2]+' gün. Başlangıç: '+fmt(s)+'.'));
+  var a=anniv(s,t),k=a.getFullYear()-s.getFullYear(),left=days(t,a);
+  if(k>=1){
+    out.appendChild(el('h2',null,'Bir sonraki yıl dönümü'));
+    out.appendChild(el('p',null,left===0?'Bugün '+k+'. yıl dönümünüz! Kutlu olsun.':k+'. yıl dönümünüz: '+fmt(a)+' ('+left+' gün sonra).'));
+  } else {
+    out.appendChild(el('h2',null,'İlk yıl dönümü'));
+    out.appendChild(el('p',null,'İlk yıl dönümünüz '+fmt(new Date(s.getFullYear()+1,s.getMonth(),s.getDate()))+' tarihinde.'));
+  }
+  out.appendChild(el('h2',null,'Özel günler'));
+  var tb=el('table','tbl');
+  var th=el('thead');var trh=el('tr');['Gün','Tarih','Durum'].forEach(function(x){var h=el('th',null,x);h.scope='col';trh.appendChild(h)});th.appendChild(trh);tb.appendChild(th);
+  var tbd=el('tbody');
+  [100,200,365,500,730,1000,1500,2000,3000].forEach(function(m){
+    var d=addDays(s,m),df=days(t,d),tr=el('tr');
+    tr.appendChild(el('td',null,m+'. gün'));
+    tr.appendChild(el('td',null,d.toLocaleDateString('tr-TR',{day:'numeric',month:'long',year:'numeric'})));
+    tr.appendChild(el('td',null,df<0?'Geçti':df===0?'Bugün!':df+' gün kaldı'));
+    tbd.appendChild(tr);
+  });
+  tb.appendChild(tbd);out.appendChild(tb);
+  out.appendChild(el('p','hint','Hesaplamada başlangıç günü 0. gün sayılır; yani 100. gün, başlangıçtan tam 100 gün sonradır.'));
+}
+btn.onclick=calc;
+inp.addEventListener('keydown',function(e){if(e.key==='Enter')calc()});
+})();
+
+</script>
+</body></html>
